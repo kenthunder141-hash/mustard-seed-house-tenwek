@@ -2,10 +2,8 @@ name = "mustard-seed-house-tenwek"
 compatibility_date = "2026-12-16"
 pages_build_output_dir = "./dist"
 
-# Create the D1 database in Cloudflare first, then replace the placeholder
-# with the database UUID shown by Cloudflare. Do not deploy with the placeholder.
 [[d1_databases]]
 binding = "DB"
 database_name = "msh-tenwek-db"
-database_id = "REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID"
+database_id = "5b42e65a-1722-4c8b-8e5a-f7de62eaa533"
 migrations_dir = "migrations"
