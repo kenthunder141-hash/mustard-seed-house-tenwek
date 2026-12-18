@@ -89,9 +89,8 @@ export async function authenticateStaff(
     ) throw new Error("Invalid claims");
 
     const jwksResponse = await fetch(`${issuer}/cdn-cgi/access/certs`, {
-      headers: { Accept: "application/json" },
-      cf: { cacheTtl: 300, cacheEverything: true }
-    } as RequestInit);
+      headers: { Accept: "application/json" }
+    });
     if (!jwksResponse.ok) throw new Error("Unable to retrieve signing keys");
     const jwks = await jwksResponse.json() as {
       keys?: Array<JsonWebKey & { kid?: string; alg?: string; use?: string }>;
